@@ -1,15 +1,16 @@
+import './Topbar.css';
+import ChangeFeedButton from '../ChangeFeedButton';
 
 function Topbar() {
     return (
         <header className="bar">
             <div>Logo</div>
-            <nav>
-                <ul style={{ display: 'flex', listStyle: 'none', margin: 0, padding: 0 }}>
-                    <li className="barObject">Home</li>
-                    <li className="barObject">About</li>
-                    <li className="barObject">Contact</li>
-                </ul>
-            </nav>
+            <div style={{ display: 'flex', gap: '2rem' }}>
+                <ChangeFeedButton label={'←'} />
+                <div className="barObject">FeedName</div>
+                <ChangeFeedButton label={'→'} />
+            </div>
+            <div>About</div>
         </header>
     );
 }
