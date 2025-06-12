@@ -1,4 +1,4 @@
-function PostButton() {
+function ChangeFeedButton() {
   return (
     <button className="post-button">
         +
@@ -6,4 +6,4 @@ function PostButton() {
   );
 }
 
-export default PostButton;
+export default ChangeFeedButton;
