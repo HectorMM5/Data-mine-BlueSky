@@ -1,12 +1,14 @@
 import React from "react";
+import PostWrapper from "./PostWrapper";
+import Topbar from "./Topbar/Topbar";
 
-// 🔧 Step 1: Add a props interface to allow children
 interface BodyProps {
     children?: React.ReactNode;
 }
 
 const bodyStyle: React.CSSProperties = {
     minHeight: "100vh",
+    minWidth: "100vw",
     background: "#181a1b",
     color: "#e0e0e0",
     fontFamily: "Segoe UI, Arial, sans-serif",
@@ -15,33 +17,33 @@ const bodyStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    justifyContent: "center",
 };
 
-const cardStyle: React.CSSProperties = {
+const contentStyle: React.CSSProperties = {
     background: "#23272a",
     borderRadius: "12px",
-    padding: "2rem 3rem",
+    padding: "20vh 30vw",
     boxShadow: "0 4px 24px rgba(0,0,0,0.5)",
     textAlign: "center",
-    maxWidth: "400px",
+    maxWidth: "500px",
+    width: "100%",
+    marginTop: "2rem",
+    alignItems: "center",
 };
 
-const headingStyle: React.CSSProperties = {
-    fontSize: "2rem",
-    marginBottom: "1rem",
-    color: "#61dafb",
-};
-
-// 🔧 Step 2: Accept props in the component, including children
-const Body: React.FC<BodyProps> = ({ children }) => (
+const Body: React.FC<BodyProps> = ({ }) => (
     <div style={bodyStyle}>
-        <div style={cardStyle}>
-            <h1 style={headingStyle}>Welcome to Bluesky</h1>
+        <Topbar />
+        <div style={contentStyle}>
+            <h1 style={{ fontSize: "2rem", marginBottom: "1rem", color: "#61dafb" }}>
+                Welcome to Bluesky
+            </h1>
             <p>This is a dark themed body page. Start building your app here!</p>
-            
-            {/* 🔧 Step 3: Render any child content passed to <Body> */}
-            {children}
+            <PostWrapper
+                header={<h2>Feed Title</h2>}
+                row={<p>This is where posts will go!</p>}
+                img={<img src="someurl.png" alt="Preview" />}
+            />
         </div>
     </div>
 );
