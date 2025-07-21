@@ -1,5 +1,5 @@
-import './Topbar.css';
-import ChangeFeedButton from '../ChangeFeedButton';
+import './Topbar.css'
+import ChangeFeedButton from '../ChangeFeedButton'
 
 function Topbar() {
     return (
