@@ -1,14 +1,9 @@
-import React from "react"
 import PostWrapper from "./PostWrapper"
 import Topbar from "./Topbar/Topbar"
 import ImageLandscape from '../assets/image.png'
 import './Body.css'
 
-interface BodyProps {
-    children?: React.ReactNode;
-}
-
-function Body({ children }: BodyProps) {
+function Body() {
     return (
         <div className="bodyStyle">
             <Topbar />
