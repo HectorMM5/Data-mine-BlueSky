@@ -1,23 +1,13 @@
-import PostWrapper from "./PostWrapper"
-import Topbar from "./Topbar/Topbar"
-import ImageLandscape from '../assets/image.png'
-import './Body.css'
+
+import ContentBubble from "./ContentBubble";
+import Topbar from "./Topbar/Topbar";
+import './Body.css';
 
 function Body() {
     return (
         <div className="bodyStyle">
             <Topbar />
-            <div className="contentStyle">
-                <h1>
-                    Welcome to Bluesky
-                </h1>
-
-                <PostWrapper
-                    header={<h2>Feed Title</h2>}
-                    row={<p>This is where posts will go!</p>}
-                    img={<img src={ImageLandscape} style={{ objectFit: "cover", width: "100%", height: "auto" }} alt="Preview" />}
-                />
-            </div>
+            <ContentBubble />
         </div>
     );
 }
