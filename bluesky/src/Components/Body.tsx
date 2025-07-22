@@ -8,7 +8,7 @@ function Body() {
         <div className="bodyStyle">
             <Topbar />
             <div className="contentStyle">
-                <h1 style={{ fontSize: "2rem", marginBottom: "1rem", color: "#61dafb" }}>
+                <h1>
                     Welcome to Bluesky
                 </h1>
 

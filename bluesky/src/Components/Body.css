@@ -1,6 +1,6 @@
 .bodyStyle {
-    min-height: 100vh;
-    min-width: 100vw;
+    min-height: 100dvh;
+    width: 100vw;
     background: #181a1b;
     color: #e0e0e0;
     font-family: "Segoe UI", Arial, sans-serif;
@@ -21,4 +21,10 @@
     width: 100%;
     margin-top: 2rem;
     align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #61dafb;
 }
