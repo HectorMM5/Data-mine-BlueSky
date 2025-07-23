@@ -1,5 +1,5 @@
 import PostWrapper from "./PostWrapper";
-import ImageLandscape from '../assets/image.png';
+import ImageLandscape from "../../assets/image.png"
 import { useState } from "react";
 
 function ContentBubble() {

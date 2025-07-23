@@ -1,7 +1,7 @@
 
 import ContentBubble from "./ContentBubble";
-import Topbar from "./Topbar/Topbar";
-import './Body.css';
+import Topbar from "./Topbar";
+import '../Stylesheets/Body.css';
 
 function Body() {
     return (

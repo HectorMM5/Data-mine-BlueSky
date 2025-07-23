@@ -1,13 +1,13 @@
-import React from 'react';
-import Topbar from '../Elements/Components/Topbar/Topbar';
+
 import Body from '../Elements/Components/Body';
 
-const MainPage: React.FC = () => (
-    <div>
-        <Body>
-            <Topbar />
-        </Body>
-    </div>
-);
+
+function MainPage() {
+    return (
+        <div className="mainPageStyle">
+            <Body />
+        </div>
+    );
+}
 
 export default MainPage;
