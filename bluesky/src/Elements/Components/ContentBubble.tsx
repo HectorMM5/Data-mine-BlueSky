@@ -1,7 +1,7 @@
-import PostWrapper from "./PostWrapper";
 import '../Stylesheets/ContentBubble.css';
 import ImageLandscape from "../../assets/image.png"
 import { useState } from "react";
+import PostWrapper from "./PostWrapper";
 
 function ContentBubble() {
     const [postText, setPostText] = useState("This is a placeholder post text.");
@@ -16,6 +16,7 @@ function ContentBubble() {
             <div className="arrowPostWrapper">
                 <button className="arrowButton">&lt;</button>
                 <PostWrapper
+
                     header={<h2>Feed Title</h2>}
                     bodyText={<p>{postText}</p>}
                     img={
@@ -23,7 +24,15 @@ function ContentBubble() {
                             src={ImageLandscape}
                             alt="Preview"
                         />
+
                     }
+                    post={{
+                        title: "Post Title",
+                        text: postText,
+                        likes: 0,
+                        reposts: 0,
+                        replies: 0
+                    }}
                 />
                 <button className="arrowButton">&gt;</button>
             </div>
