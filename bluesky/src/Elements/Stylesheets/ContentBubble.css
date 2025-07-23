@@ -10,3 +10,15 @@
     background-color: transparent;
     color: white;
 }
+
+.arrowPostWrapper {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+.arrowButton {
+    padding: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}

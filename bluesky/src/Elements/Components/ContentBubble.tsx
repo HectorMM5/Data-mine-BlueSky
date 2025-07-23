@@ -12,7 +12,9 @@ function ContentBubble() {
 
     return (
         <div className="contentStyle">
-                <h1>Welcome to Bluesky</h1>
+            <h1>Welcome to Bluesky</h1>
+            <div className="arrowPostWrapper">
+                <button className="arrowButton">&lt;</button>
                 <PostWrapper
                     header={<h2>Feed Title</h2>}
                     bodyText={<p>{postText}</p>}
@@ -23,14 +25,16 @@ function ContentBubble() {
                         />
                     }
                 />
-
-                <button
-                    onClick={handleClick}
-                    className="loadNewPostButton"
-                >
-                    Load New Post
-                </button>
+                <button className="arrowButton">&gt;</button>
             </div>
+
+            <button
+                onClick={handleClick}
+                className="loadNewPostButton"
+            >
+                Load New Post
+            </button>
+        </div>
     );
 }
 
