@@ -1,4 +1,5 @@
 import PostWrapper from "./PostWrapper";
+import '../Stylesheets/ContentBubble.css';
 import ImageLandscape from "../../assets/image.png"
 import { useState } from "react";
 
@@ -14,11 +15,10 @@ function ContentBubble() {
                 <h1>Welcome to Bluesky</h1>
                 <PostWrapper
                     header={<h2>Feed Title</h2>}
-                    row={<p>{postText}</p>}
+                    bodyText={<p>{postText}</p>}
                     img={
-                        <img
+                        <img className="imageLandscape"
                             src={ImageLandscape}
-                            style={{ objectFit: "cover", width: "100%", height: "auto" }}
                             alt="Preview"
                         />
                     }
@@ -26,12 +26,7 @@ function ContentBubble() {
 
                 <button
                     onClick={handleClick}
-                    style={{
-                        marginTop: 20,
-                        padding: 10,
-                        backgroundColor: "transparent",
-                        color: 'white'
-                    }}
+                    className="loadNewPostButton"
                 >
                     Load New Post
                 </button>

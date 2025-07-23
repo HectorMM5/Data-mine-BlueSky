@@ -1,0 +1,19 @@
+.postWrapper {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.postTitle {
+    margin-bottom: 8px;
+}
+
+.bodyText {
+    margin-bottom: 12px;
+}
+
+.imageContainer {
+    padding: 5px;
+}

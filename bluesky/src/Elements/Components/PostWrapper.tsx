@@ -3,15 +3,15 @@ import type { ReactNode } from 'react';
 interface PostWrapperProps {
     header: ReactNode;
     img?: ReactNode;
-    row: ReactNode;
+    bodyText: ReactNode;
 }
 
-function PostWrapper({ header, img, row }: PostWrapperProps) {
+function PostWrapper({ header, img, bodyText }: PostWrapperProps) {
     return (
-        <div style={{ border: '1px solid #ddd', borderRadius: 8, padding: 16, maxWidth: 400, margin: '0 auto' }}>
-            <div style={{ marginBottom: 8 }}>{header}</div>
-            <div className="post-row">{row}</div>
-            {img && <div style={{ marginBottom: 12 }}>{img}</div>}
+        <div className="postWrapper">
+            <div className='postTitle'>{header}</div>
+            <div className="bodyText">{bodyText}</div>
+            {img && <div className="imageContainer">{img}</div>}
         </div>
     );
 }

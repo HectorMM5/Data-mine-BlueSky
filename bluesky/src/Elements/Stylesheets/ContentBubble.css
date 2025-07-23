@@ -1,0 +1,12 @@
+.imageLandscape {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+
+.loadNewPostButton {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: transparent;
+    color: white;
+}
