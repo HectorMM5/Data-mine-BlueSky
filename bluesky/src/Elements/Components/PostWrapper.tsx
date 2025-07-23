@@ -17,3 +17,4 @@ function PostWrapper({ header, img, row }: PostWrapperProps) {
 }
 
 export default PostWrapper;
+    

@@ -1,6 +1,6 @@
 import React from 'react';
-import Topbar from '../Components/Topbar/Topbar';
-import Body from '../Components/Body';
+import Topbar from '../Elements/Components/Topbar/Topbar';
+import Body from '../Elements/Components/Body';
 
 const MainPage: React.FC = () => (
     <div>
