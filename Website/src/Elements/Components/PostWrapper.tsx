@@ -11,7 +11,7 @@ function PostWrapper({ post }: PostWrapperProps) {
       <div className="bodyText">{post.text}</div>
       {post.embed && <div className="imageContainer">{post.embed}</div>}
       <small>
-        ❤️ {post.likes} | 🔁 {post.reposts} | 💬 {post.replies}
+        ❤️ {post.likes} | 🔁 {post.reposts} | 💬 {post.comments}
       </small>
     </div>
   );
