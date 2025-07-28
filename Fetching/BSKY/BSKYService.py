@@ -23,9 +23,9 @@ def api_get_posts(feedIndex: int, limit: int = 10):
         {
             "author": str(post.author),        # If it's an object
             "text": post.text,
-            "likes": post.likeCount,
-            "reposts": post.repostCount,
-            "replies": post.replyCount
+            "likes": post.likes,
+            "reposts": post.reposts,
+            "comments": post.comments
         }
         for post in posts
     ]
