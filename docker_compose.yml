@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  api:
+    build: ./Fetching
+    ports:
+      - "8000:8000"
+    restart: always
+
+  web:
+    build: ./Website
+    ports:
+      - "3000:5173"  # assuming Vite
+    restart: always
+    depends_on:
+      - api
