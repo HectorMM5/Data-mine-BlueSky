@@ -1,6 +1,6 @@
-from typing import List, Dic
-import BSKY.Functionality.Posts as Posts
-import BSKY.Functionality.Scores as Scores
+from typing import List
+import Functionality.Posts as Posts
+import Functionality.Scores as Scores
 import re
 
 def filterContainsWord(posts: List[Posts.PostObject], wordsFilter: str):
