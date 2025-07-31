@@ -34,5 +34,17 @@ def sortEngagement(posts: List[Posts.PostObject]):
 
     return sorted_posts
 
+def sortLikes(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.likes, reverse=True)
 
+    return sorted_posts
 
+def sortComments(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.comments, reverse=True)
+
+    return sorted_posts
+
+def sortReposts(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.reposts, reverse=True)
+
+    return sorted_posts
