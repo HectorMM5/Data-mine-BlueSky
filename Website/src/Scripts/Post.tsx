@@ -1,8 +1,8 @@
 export interface Post {
-  title: string;
+  author: string;
   text: string;
+  embed: string | null; 
   likes: number;
   reposts: number;
   comments: number;
-  embed: string | null; // Assuming embed is an image URL or null
 }
