@@ -6,6 +6,4 @@ class PostObject:
         self.likes = likes    # Number of likes the post has received
         self.reposts = reposts  # Number of times the post has been reposted
         self.comments = comments  # Number of replies to the post
-        
-def getPostText(post):
-    print(post["record"]["text"])
+
