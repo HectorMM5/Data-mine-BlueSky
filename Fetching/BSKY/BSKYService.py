@@ -1,11 +1,12 @@
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from typing import List
+from typing import List, Literal
 import BS_processing
+import Functionality.Algorithms as algo
 
 app = FastAPI()
 
-# Allow requests from your frontend (e.g., Vite on port 5173)
+# Allow CORS from frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -13,15 +14,27 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
- 
 
 @app.get("/api/posts")
-def api_get_posts(feedIndex: int, limit: int = 10):
-    posts = BS_processing.bskyGetPosts(feedIndex, limit) 
-    
+def get_posts(
+    feedIndex: int,
+    limit: int = 10,
+    sortBy: Literal["none", "likes", "comments", "reposts", "engagement"] = "none"
+):
+    posts = BS_processing.bskyGetPosts(feedIndex, limit)
+
+    if sortBy != "none":
+        func_name = f"sort{sortBy.capitalize()}"
+        sort_func = getattr(algo, func_name, None)
+
+        if not sort_func:
+            raise HTTPException(status_code=400, detail=f"Unknown sort method: {sortBy}")
+        
+        posts = sort_func(posts)
+
     return [
         {
-            "author": str(post.author),        # If it's an object
+            "author": str(post.author),
             "text": post.text,
             "likes": post.likes,
             "reposts": post.reposts,
@@ -29,5 +42,4 @@ def api_get_posts(feedIndex: int, limit: int = 10):
         }
         for post in posts
     ]
-
 
