@@ -15,7 +15,7 @@ function useFetchPosts(sortBy : string = "none") {
             });
     }, []);
 
-    return { posts };
+    return posts;
 }
 
 export default useFetchPosts;
