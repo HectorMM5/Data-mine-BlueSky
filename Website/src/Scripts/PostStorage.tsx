@@ -10,8 +10,8 @@ function usePostStorage() {
     const getNextPost = () => {
         // If there's a post to view, move it to history and update the current posts.
         if (posts.length > 0) {
-            setHistory(prevHistory => [...prevHistory, posts[0]]);
-            setPosts(prevPosts => prevPosts.slice(1));
+            setHistory(currentHistory => [...currentHistory, posts[0]]);
+            setPosts(currentPosts => currentPosts.slice(1));
         }
 
         if (posts.length <= 5 && !isLoading) {

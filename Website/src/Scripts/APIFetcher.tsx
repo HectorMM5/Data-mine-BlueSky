@@ -18,7 +18,7 @@ function useFeedFetcher(sortBy: string = "none") {
             const data: Post[] = await res.json();
             // This is the key change: update the posts state here.
 
-            setPosts(prevPosts => [...prevPosts, ...data]);
+            setPosts(currentPosts => [...currentPosts, ...data]);
         } finally {
             setIsLoading(false);
         }
