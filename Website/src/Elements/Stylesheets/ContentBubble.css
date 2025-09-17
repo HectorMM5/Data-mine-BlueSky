@@ -4,6 +4,7 @@
     height: 65vh;
     display: flex;
     flex-direction: row;
+    background-color: #232627;
 }
 
 .imageLandscape {
