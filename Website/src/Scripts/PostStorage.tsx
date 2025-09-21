@@ -6,6 +6,7 @@ import { type Post } from "./Post";
 function usePostStorage() {
     const { posts, isLoading, fetchPosts, setPosts } = useFeedFetcher();
     const [history, setHistory] = useState<Post[]>([]);
+    const [feedIndex, setFeedIndex] = useState<number>(0);
 
     const getNextPost = () => {
         // If there's a post to view, move it to history and update the current posts.
@@ -15,7 +16,7 @@ function usePostStorage() {
         }
 
         if (posts.length <= 5 && !isLoading) {
-            fetchPosts(5);
+            fetchPosts(5, feedIndex);
         }
     };
 
@@ -32,11 +33,18 @@ function usePostStorage() {
         }
     };
 
+    const clearAndRenewPosts = (feedIndex: number) => {
+        setFeedIndex(feedIndex)
+        fetchPosts(10, feedIndex)
+        setHistory([])
+    }
+
     return {
         currentPost: posts[0], // The current post is always the first element.
         isLoading,
         getNextPost,
-        getPreviousPost
+        getPreviousPost,
+        clearAndRenewPosts
     };
 }
 

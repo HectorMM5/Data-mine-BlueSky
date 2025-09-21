@@ -2,6 +2,8 @@ import PostWrapper from "./PostWrapper";
 import '../Stylesheets/ContentBubble.css';
 import usePostStorage from '../../Scripts/PostStorage';
 
+
+
 function ContentBubble() {
   const { currentPost, getNextPost, getPreviousPost, isLoading } = usePostStorage();
 
