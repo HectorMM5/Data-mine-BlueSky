@@ -1,7 +1,7 @@
 export interface Post {
   author: string;
   text: string;
-  embed: string | null; 
+  embed: string[]; 
   likes: number;
   reposts: number;
   comments: number;

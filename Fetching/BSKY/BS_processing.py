@@ -1,4 +1,5 @@
 from atproto import Client
+from atproto import models
 from credentials import BLUESKY_USERNAME, BLUESKY_PASSWORD
 from playwright.sync_api import sync_playwright
 import sys
@@ -54,21 +55,42 @@ def getFeed(uri, limit):
         return None 
 
 
-def bskyGetPosts(feedIndex : int, limit : int =50):
+def extract_image_urls(e: dict | None) -> list[str]:
+    if not e:
+        return []
+    if "$type" in e and e["$type"] == "app.bsky.embed.images#view":
+        return [
+            img["fullsize"] if "fullsize" in img and img["fullsize"] 
+            else img["thumb"] for img in (e["images"] if "images" in e and e["images"] else [])
+            if ("fullsize" in img and img["fullsize"]) or ("thumb" in img and img["thumb"])
+        ]
+    return ["Empty"]
+
+def bskyGetPosts(feedIndex : int, limit : int = 50):
     uri = transformFeedURL(feed_urls[feedIndex])
     feed = getFeed(uri, limit)
 
     posts = []    
     for post in feed["feed"]:
         post = post["post"]
+
+        images = extract_image_urls(post["embed"])
+
+        if post["embed"]:
+            e = post["embed"]
+
+            if isinstance(e, models.AppBskyEmbedImages.View):
+              images = [img.fullsize for img in e.images]
         
         posts.append(
             PostObject(
                 post["author"], 
                 post["record"]["text"], 
-                post["embed"], 
+                images, 
                 post["like_count"], 
                 post["repost_count"], 
                 post["reply_count"]))
 
     return posts
+
+

@@ -6,10 +6,22 @@ interface PostWrapperProps {
 }
 
 function PostWrapper({ post }: PostWrapperProps) {
+  console.log("RAWR" + post.embed)
   return (
     <div className="postWrapper">
       <div className="bodyText">{post.text}</div>
-      {post.embed && <div className="imageContainer">{post.embed}</div>}
+      <div className="imageContainer">
+        {post.embed.map((url, i) => (
+          <img
+            key={`${url}-${i}`}
+            src={url}
+            alt={`post image ${i + 1}`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+        ))}
+      </div>
+
       <div className="statistics">
         ❤️ {post.likes} | 🔁 {post.reposts} | 💬 {post.comments}
       </div>

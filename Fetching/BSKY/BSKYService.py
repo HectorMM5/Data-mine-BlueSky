@@ -36,6 +36,7 @@ def get_posts(
         {
             "author": str(post.author),
             "text": post.text,
+            "embed": post.embed,
             "likes": post.likes,
             "reposts": post.reposts,
             "comments": post.comments
