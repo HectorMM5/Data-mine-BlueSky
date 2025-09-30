@@ -1,6 +1,6 @@
-from typing import List, Dic
-import BSKY.Functionality.Posts as Posts
-import BSKY.Functionality.Scores as Scores
+from typing import List
+import Functionality.Posts as Posts
+import Functionality.Scores as Scores
 import re
 
 def filterContainsWord(posts: List[Posts.PostObject], wordsFilter: str):
@@ -34,5 +34,17 @@ def sortEngagement(posts: List[Posts.PostObject]):
 
     return sorted_posts
 
+def sortLikes(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.likes, reverse=True)
 
+    return sorted_posts
 
+def sortComments(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.comments, reverse=True)
+
+    return sorted_posts
+
+def sortReposts(posts: List[Posts.PostObject]):
+    sorted_posts = sorted(posts, key=lambda post: post.reposts, reverse=True)
+
+    return sorted_posts

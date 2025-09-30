@@ -1,0 +1,30 @@
+.bodyStyle {
+    min-height: 100dvh;
+    width: 100vw;
+    background: #181a1b;
+    color: #e0e0e0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contentStyle {
+    background: #23272a;
+    border-radius: 12px;
+    padding: 20vh 30vw;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    margin-top: 2rem;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #61dafb;
+}

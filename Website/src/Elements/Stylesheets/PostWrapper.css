@@ -1,0 +1,57 @@
+.postWrapper {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 0 auto;
+    max-width: 70vw;
+    box-sizing: border-box;
+    overflow: hidden;              /* defensive: clip any stray overflow */
+}
+
+.bodyText {
+    margin-bottom: 12px;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.statistics {
+    font-size: 14px;
+    color: #ddd;
+    margin-top: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    text-align: center;
+}
+
+.imageContainer {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;               /* allow multiple images to wrap */
+    gap: 8px;
+    min-width: 0;                  /* IMPORTANT for flex overflow */
+}
+
+.imageContainer img {
+    display: block;
+    max-width: 100%;               /* never exceed the container width */
+    height: auto;                  /* preserve aspect ratio */
+    border-radius: 6px;
+    min-width: 0;                  /* allow shrinking inside flex */
+    flex: 1 1 100%;                /* full width by default (stacks) */
+    object-fit: contain;           /* keep full image visible if constrained */
+}
+
+/* OPTIONAL: two images per row on wider screens */
+@media (min-width: 700px) {
+    .imageContainer img {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
+
+/* OPTIONAL: cap extremely tall images without breaking layout */
+@media (min-height: 600px) {
+    .imageContainer img {
+        max-height: 70vh;          /* prevent giant vertical overflow */
+    }
+}

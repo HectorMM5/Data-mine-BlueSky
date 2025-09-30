@@ -1,0 +1,46 @@
+#contentBubble {
+    margin-top: auto;
+    margin-bottom: auto;
+    height: 65vh;
+    display: flex;
+    flex-direction: row;
+    background-color: #232627;
+}
+
+.imageLandscape {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+
+.loadNewPostButton {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: transparent;
+    color: white;
+}
+
+.arrowPostWrapper {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+.arrowButton {
+    padding: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.buttonWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+
+.buttonWrapper button {
+    margin: auto;
+
+}
